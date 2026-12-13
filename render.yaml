@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: invoicechaser
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: BASE_URL
+        sync: false
+      - key: MCP_SECRET
+        generateValue: true
+      - key: APP_USER
+        value: demo
+      - key: APP_PASS
+        value: demo1234
+      - key: BUSINESS_NAME
+        value: Pixel Studio
+      - key: RESEND_API_KEY
+        sync: false
