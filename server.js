@@ -24,7 +24,10 @@ db.exec(`create table if not exists invoices(
 const now = () => new Date().toISOString();
 const today = () => new Date().toISOString().slice(0, 10);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const money = (n, cur) => new Intl.NumberFormat("en-IN", { style: "currency", currency: cur || "INR" }).format(n);
+function money(amount, currency) {
+  const code = /^[A-Z]{3}$/.test(currency) ? currency : 'INR';
+  return new Intl.NumberFormat('en-IN', { style: 'currency', currency: code }).format(amount);
+}
 const addDays = (d) => new Date(Date.now() + d * 864e5).toISOString().slice(0, 10);
 const nextNumber = () => `INV-${String(db.prepare("select count(*) c from invoices").get().c + 1).padStart(4, "0")}`;
 function totals(inv) {
